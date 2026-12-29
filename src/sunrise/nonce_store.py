@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import re
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,7 +23,7 @@ class SQLiteNonceStore:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         if self.path.is_symlink():
             raise NonceStoreError("nonce database path must not be a symlink")
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS consumed_nonces ("
                 "nonce_sha256 TEXT PRIMARY KEY, expires_at TEXT NOT NULL, consumed_at TEXT NOT NULL)"
