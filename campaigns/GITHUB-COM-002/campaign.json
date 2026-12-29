@@ -1,0 +1,139 @@
+{
+  "campaign_id": "GITHUB-COM-002",
+  "campaign_name": "GitHub Bug Bounty — Exact-Scope Readiness",
+  "program": {
+    "platform": "GitHub Bug Bounty",
+    "url": "https://bounty.github.com/",
+    "scope_url": "https://bounty.github.com/scope",
+    "targets_url": "https://bounty.github.com/targets",
+    "rules_url": "https://bounty.github.com/rules",
+    "ineligible_url": "https://bounty.github.com/ineligible",
+    "report_quality_url": "https://bounty.github.com/report-quality",
+    "policy_checked": "2026-12-29"
+  },
+  "campaign_state": "PREPARATION_ONLY",
+  "target_scope": {
+    "policy_domain_roots": [
+      "github.com",
+      "githubassets.com",
+      "githubusercontent.com",
+      "githubapp.com",
+      "githubwebhooks.net",
+      "github.net",
+      "npmjs.com",
+      "npmjs.org"
+    ],
+    "selected_exact_hosts": [
+      "github.com",
+      "api.github.com"
+    ],
+    "excluded_exact_hosts": [
+      "blog.github.com",
+      "community.github.com",
+      "email.enterprise.github.com",
+      "email.finance.github.com",
+      "email.staging.finance.github.com",
+      "email.support.github.com",
+      "email.verify.github.com",
+      "google7650dcf6146f04d8.github.com",
+      "k1._domainkey.github.com",
+      "k1._domainkey.mcmail.github.com",
+      "mcmail.github.com",
+      "resources.github.com",
+      "sgmail.github.com",
+      "shop.github.com",
+      "smtp.github.com",
+      "livesend.github.com",
+      "atom-io.githubapp.com",
+      "atom-io-staging.githubapp.com",
+      "email.enterprise-staging.githubapp.com",
+      "email.haystack.githubapp.com",
+      "reply.githubapp.com"
+    ],
+    "third_party_hosting": "DENY",
+    "wildcard_execution": "DENY",
+    "redirect_following": "DENY",
+    "scope_interpretation": "The official program scope lists domain roots and exceptions. SUNRISE narrows execution to the two exact selected hosts above; no wildcard expansion."
+  },
+  "authorization": {
+    "researcher_hackerone_account": "NOT_CONFIRMED",
+    "program_participation_terms": "MUST_BE_ACCEPTED_BY_RESEARCHER",
+    "exact_scope_authorization": "LOCAL_POLICY_FIXTURE_ONLY",
+    "rootkey_production_binding": "BLOCKED",
+    "production_executor_guard": "NOT_INTEGRATED",
+    "activation_allowed": false
+  },
+  "permitted_test_classes": {
+    "offline_policy_fixtures": true,
+    "owned_account_workflows": "NOT_YET_AUTHORIZED_FOR_LIVE_EXECUTION",
+    "passive_single_request_get": "REQUIRES_CAMPAIGN_ACTIVATION_AND_VALID_SIGNED_APPROVAL",
+    "automated_testing": "PROGRAM_ALLOWS_NON_EXCESSIVE_AUTOMATION_BUT_SUNRISE_LIVE_AUTOMATION_DISABLED",
+    "prohibited": [
+      "DDoS",
+      "volumetric testing",
+      "excessive request volume",
+      "large-scale scanners",
+      "scraping",
+      "spam",
+      "social engineering",
+      "phishing",
+      "physical attacks",
+      "accessing other users data",
+      "testing repositories or organizations not owned by researcher",
+      "third-party-operated subdomains",
+      "out-of-scope assets"
+    ]
+  },
+  "safety_budgets": {
+    "live_requests_per_campaign": 3,
+    "minimum_interval_seconds": 10,
+    "methods": [
+      "GET"
+    ],
+    "max_response_bytes": 262144,
+    "max_total_seconds": 30,
+    "redirects": "DENY",
+    "credentials": "NO_CREDENTIALS_BY_DEFAULT",
+    "cookies": "NO_COOKIES_BY_DEFAULT",
+    "pii": "DO_NOT_ACCESS; STOP_AND_REPORT_IF_SUSPECTED",
+    "state_changes": "DENY",
+    "dos": "DENY",
+    "scope_expansion": "DENY"
+  },
+  "readiness": {
+    "current_http_adapter": "READ_ONLY_GET",
+    "durable_evidence_ledger": "IMPLEMENTED_ON_PR_1_BRANCH",
+    "durable_one_use_nonce_store": "IMPLEMENTED_ON_PR_1_BRANCH",
+    "production_rootkey_signing": "BLOCKED",
+    "active_nuc_dispatch_guard": "NOT_INTEGRATED",
+    "adaptive_active_testing": "NOT_VALIDATED",
+    "live_target_contact": "DISABLED"
+  },
+  "activation_gates": [
+    "Researcher accepts the current official program terms and confirms account eligibility.",
+    "Archive and review complete current scope, target directory, rules, ineligible categories, and report-quality guidance.",
+    "Confirm exact target host remains in scope and is operated by GitHub; never infer ownership of third-party subdomains.",
+    "Use only researcher-owned accounts, repositories, organizations, and test data.",
+    "Integrate and independently verify production RootKey signing and the actual NUC dispatch guard.",
+    "Verify the live adapter enforces exact host, GET-only, no credentials, no redirects, bounded response/time/request budget, signed one-use approval, and durable evidence.",
+    "Run offline policy conformance suite with zero network access.",
+    "Obtain explicit campaign activation approval before any live target request."
+  ],
+  "evidence": {
+    "store": "SUNRISE durable signed evidence ledger",
+    "retain_sensitive_data": false,
+    "required_fields": [
+      "campaign_id",
+      "policy_snapshot_digest",
+      "exact_host",
+      "test_case_id",
+      "authorization_decision",
+      "approval_nonce_digest",
+      "timestamp",
+      "request_method",
+      "response_status",
+      "response_digest",
+      "stop_reason"
+    ]
+  }
+}
