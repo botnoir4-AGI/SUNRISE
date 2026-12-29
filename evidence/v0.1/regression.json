@@ -1,0 +1,16 @@
+{
+  "cmd_id": 165,
+  "campaign_id": "GITHUB-COM-002",
+  "branch": "campaign/github-com-002",
+  "head": "01c62e82bfc9bd0d8c62bbd38c87073867346cf8",
+  "python": "Python 3.11.9",
+  "tests_rc": 0,
+  "compile_rc": 0,
+  "test_log_sha256": "6f26122dac2502b77697591e75b4ceda5d949e1fe5db832871e658c49eeb2a8c",
+  "compile_stderr": "",
+  "worktree_clean": true,
+  "target_network_contact": false,
+  "scope": "offline fixtures and mocked adapters only",
+  "completed_at_utc": "2026-12-29T04:02:41.358434+00:00",
+  "test_summary": "meTests.test_ledger_detects_modified_record) ... ok\ntest_missing_authorization_stops_campaign (test_runtime.RuntimeTests.test_missing_authorization_stops_campaign) ... ok\ntest_risk_budget_stops_campaign (test_runtime.RuntimeTests.test_risk_budget_stops_campaign) ... ok\ntest_test_count_budget_rejects_before_execution (test_runtime.RuntimeTests.test_test_count_budget_rejects_before_execution) ... ok\n\n----------------------------------------------------------------------\nRan 69 tests in 0.495s\n\nOK\n"
+}
