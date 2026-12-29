@@ -51,7 +51,7 @@ class SQLiteNonceStore:
         digest = hashlib.sha256(nonce.encode("ascii")).hexdigest()
         consumed = now.astimezone(timezone.utc).isoformat()
         try:
-            with self._connect() as db:
+            with closing(self._connect()) as db:
                 db.execute("BEGIN IMMEDIATE")
                 db.execute(
                     "INSERT INTO consumed_nonces(nonce_sha256, expires_at, consumed_at) VALUES(?,?,?)",
