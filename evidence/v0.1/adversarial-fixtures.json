@@ -1,0 +1,30 @@
+{
+  "cmd_id": 166,
+  "campaign_id": "GITHUB-COM-002",
+  "head": "01c62e82bfc9bd0d8c62bbd38c87073867346cf8",
+  "python": "Python 3.11.9",
+  "offline_adversarial_fixtures": [
+    {
+      "suite": "test_active_test.py",
+      "rc": 0,
+      "log_sha256": "801c85499a3e73312085dd947eeb24bc30d15ac0f8b61a941dfa8321bb4e7dfa",
+      "summary": "iveTestRunnerTests.test_disallowed_operation_denied) ... ok\ntest_expired_grant_denied (test_active_test.ActiveTestRunnerTests.test_expired_grant_denied) ... ok\ntest_missing_authorization_denied (test_active_test.ActiveTestRunnerTests.test_missing_authorization_denied) ... ok\ntest_out_of_inventory_denied (test_active_test.ActiveTestRunnerTests.test_out_of_inventory_denied) ... ok\ntest_unapproved_adapter_denied (test_active_test.ActiveTestRunnerTests.test_unapproved_adapter_denied) ... ok\ntest_unapproved_grant_denied (test_active_test.ActiveTestRunnerTests.test_unapproved_grant_denied) ... ok\ntest_wrong_principal_denied (test_active_test.ActiveTestRunnerTests.test_wrong_principal_denied) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "suite": "test_attack_path.py",
+      "rc": 0,
+      "log_sha256": "eed27ae44859deefc567adbab69afe87cd96a83da8d3c4283f83bb0e350d173c",
+      "summary": "dges (test_attack_path.AttackPathTests.test_rejects_duplicate_edges) ... ok\ntest_rejects_expired_authorization (test_attack_path.AttackPathTests.test_rejects_expired_authorization) ... ok\ntest_rejects_hop_limit (test_attack_path.AttackPathTests.test_rejects_hop_limit) ... ok\ntest_rejects_invalid_risk (test_attack_path.AttackPathTests.test_rejects_invalid_risk) ... ok\ntest_rejects_missing_authorization (test_attack_path.AttackPathTests.test_rejects_missing_authorization) ... ok\ntest_rejects_wrong_principal (test_attack_path.AttackPathTests.test_rejects_wrong_principal) ... ok\ntest_selects_lowest_risk_evidence_path (test_attack_path.AttackPathTests.test_selects_lowest_risk_evidence_path) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "suite": "test_github_bounty_policy.py",
+      "rc": 0,
+      "log_sha256": "fb64fef752bc6b41c4bc82532d1cd93a4eb817b983877a8cde0f4efe205a190f",
+      "summary": "HubBountyPolicyTests.test_noncanonical_url_denied) ... ok\ntest_only_get_allowed (test_github_bounty_policy.GitHubBountyPolicyTests.test_only_get_allowed) ... ok\ntest_other_domains_and_subdomains_denied (test_github_bounty_policy.GitHubBountyPolicyTests.test_other_domains_and_subdomains_denied) ... ok\ntest_response_budget_enforced (test_github_bounty_policy.GitHubBountyPolicyTests.test_response_budget_enforced) ... ok\ntest_sensitive_or_stateful_behaviour_denied (test_github_bounty_policy.GitHubBountyPolicyTests.test_sensitive_or_stateful_behaviour_denied) ... ok\ntest_volume_and_rate_limits_enforced (test_github_bounty_policy.GitHubBountyPolicyTests.test_volume_and_rate_limits_enforced) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.003s\n\nOK\n"
+    }
+  ],
+  "all_pass": true,
+  "target_network_contact": false,
+  "simulation_boundary": "synthetic fixture data and mocked adapters; no GitHub requests",
+  "completed_at_utc": "2026-12-29T04:03:06.270278+00:00"
+}
