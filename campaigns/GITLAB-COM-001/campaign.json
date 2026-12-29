@@ -22,7 +22,7 @@
     "hackerone_researcher_verification": "NOT_CONFIRMED",
     "hackerone_email_alias": "NOT_CONFIRMED",
     "test_accounts": "MUST_BE_OWNED_OR_PROGRAM_ISSUED",
-    "written_permission_for_penetration_testing": "REQUIRED_WHERE_GITLAB_RULES_REQUIRE",
+    "written_permission_for_penetration_testing": "REQUIRED_UPFRONT_BEFORE_PENETRATION_TESTING",
     "rootkey_production_binding": "NOT_AVAILABLE",
     "activation_allowed": false
   },
@@ -49,6 +49,7 @@
   "activation_gates": [
     "Read and archive the complete live HackerOne program scope and exclusions.",
     "Confirm gitlab.com is explicitly in scope; do not infer subdomain scope.",
+    "Obtain GitLab written permission upfront before conducting penetration testing against GitLab.com.",
     "Confirm researcher account verification and obtain the HackerOne email alias.",
     "Create only researcher-owned or program-issued test accounts as required.",
     "Bind a valid, exact-scope authorization grant and production signer before any automated action.",
