@@ -13,7 +13,7 @@
 
 ## Production blockers
 
-1. **RootKey identity:** canonical declared fingerprint is `1801d0eebe91c6ad`. The discovered public-key artifacts fingerprint to `a9f8b3a8d87db8c2` and `cfa742975f9a756c`; neither matches. The candidate PEM was not adopted. Its ACL includes `Authenticated Users: Modify`, so it must not be used as a RootKey signer.
+1. **RootKey identity and key custody:** canonical declared fingerprint is `1801d0eebe91c6ad`. The discovered public-key artifacts fingerprint to `a9f8b3a8d87db8c2` and `cfa742975f9a756c`; neither matches. The candidate PEM was not adopted. Both the candidate PEM and `umbra_prime.key` have an inherited `Authenticated Users: Modify` ACE. The canonical key file is owned by `BUILTIN\\Administrators`; the active NUC process is not elevated. No ACL change was attempted because it could disrupt the owner or active consumers. Neither file is approved for RootKey signing until identity and ACL ownership are corrected.
 2. **Broker signer:** active AetharLink broker currently handles only `aetharlink.transport_probe.v1`; it has no RootKey signing operation.
 3. **Dispatch integration:** the active NUC executor explicitly blocks `aetharlink.adapter.execute.v1` with `isolated_signer_broker_not_installed`. The guard module is not imported by the active executor path.
 4. **IPC authorization:** the pipe is restricted to SYSTEM, Administrators, and the configured client service SID. An interactive user's access-denied result is expected and must not be bypassed; broker operations must be invoked by the approved service identity.
