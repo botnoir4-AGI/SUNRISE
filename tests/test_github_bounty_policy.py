@@ -57,6 +57,17 @@ class GitHubBountyPolicyTests(unittest.TestCase):
         self.assertEqual(self.good(url="https://github.com:444/").reason, "noncanonical_url")
         self.assertEqual(self.good(url="https://github.com/#fragment").reason, "noncanonical_url")
 
+    def test_malformed_url_never_raises(self):
+        for url in ("https://github.com:bad/", "https://[invalid]/", "https://github.com:99999/"):
+            with self.subTest(url=url):
+                self.assertEqual(self.good(url=url).reason, "malformed_url")
+
+    def test_invalid_budgets_fail_closed(self):
+        self.assertEqual(self.good(request_count=-1).reason, "invalid_request_count")
+        self.assertEqual(self.good(request_count=1.5).reason, "invalid_request_count")
+        self.assertEqual(self.good(elapsed_since_last=float("nan")).reason, "minimum_request_interval_not_met")
+        self.assertEqual(self.good(response_limit=1.5).reason, "response_budget_exceeded")
+
 
 if __name__ == "__main__":
     unittest.main()
