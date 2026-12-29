@@ -10,6 +10,8 @@ import hashlib
 import json
 import os
 import threading
+from contextlib import contextmanager
+from cryptography.exceptions import InvalidSignature
 from pathlib import Path
 from typing import Callable
 
@@ -70,7 +72,32 @@ class DurableEvidenceLedger:
                 records.append(item)
         return records
 
-    def verify(self) -> bool:
+    @contextmanager
+    def _file_lock(self):
+        lock_path = self.path.with_name(self.path.name + ".lock")
+        with lock_path.open("a+b") as lock_file:
+            lock_file.seek(0, os.SEEK_END)
+            if lock_file.tell() == 0:
+                lock_file.write(b"\\0")
+                lock_file.flush()
+            lock_file.seek(0)
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(lock_file.fileno(), msvcrt.LK_LOCK, 1)
+                try:
+                    yield
+                finally:
+                    lock_file.seek(0)
+                    msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+                try:
+                    yield
+                finally:
+                    fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+    def _verify_unlocked(self) -> bool:
         previous = _ZERO
         try:
             for item in self._read():
@@ -88,8 +115,12 @@ class DurableEvidenceLedger:
                 self.public_key.verify(signature, payload)
                 previous = digest
             return True
-        except (OSError, ValueError, TypeError):
+        except (OSError, ValueError, TypeError, InvalidSignature):
             return False
+
+    def verify(self) -> bool:
+        with _LOCK, self._file_lock():
+            return self._verify_unlocked()
 
     def append(self, event: dict) -> str:
         if self.signer is None:
@@ -98,8 +129,8 @@ class DurableEvidenceLedger:
             raise EvidenceLedgerError("event must be a JSON object")
         # Reject non-JSON values before asking the signing provider to sign.
         _canonical(event)
-        with _LOCK:
-            if self.path.is_symlink() or not self.verify():
+        with _LOCK, self._file_lock():
+            if self.path.is_symlink() or not self._verify_unlocked():
                 raise EvidenceLedgerError("ledger integrity check failed before append")
             records = self._read()
             previous = records[-1]["payload_sha256"] if records else _ZERO
@@ -119,6 +150,6 @@ class DurableEvidenceLedger:
                 stream.write(encoded)
                 stream.flush()
                 os.fsync(stream.fileno())
-            if not self.verify():
+            if not self._verify_unlocked():
                 raise EvidenceLedgerError("post-append ledger verification failed")
             return record["payload_sha256"]
