@@ -1,0 +1,72 @@
+{
+  "campaign_id": "GITLAB-COM-001",
+  "campaign_name": "GitLab.com Authorized Bug Bounty Research",
+  "program": {
+    "platform": "HackerOne",
+    "handle": "gitlab",
+    "url": "https://hackerone.com/gitlab",
+    "policy_reference": "https://about.gitlab.com/blog/gitlab-bug-bounty-program-policy-updates/",
+    "policy_checked": "2026-12-29"
+  },
+  "target": {
+    "requested_asset": "gitlab.com",
+    "scheme": "https",
+    "hostname": "gitlab.com",
+    "scope_status": "UNVERIFIED",
+    "subdomains": "DENY",
+    "wildcards": "DENY",
+    "redirects_out_of_scope": "DENY"
+  },
+  "campaign_state": "PREPARATION_ONLY",
+  "authorization": {
+    "hackerone_researcher_verification": "NOT_CONFIRMED",
+    "hackerone_email_alias": "NOT_CONFIRMED",
+    "test_accounts": "MUST_BE_OWNED_OR_PROGRAM_ISSUED",
+    "written_permission_for_penetration_testing": "REQUIRED_WHERE_GITLAB_RULES_REQUIRE",
+    "rootkey_production_binding": "NOT_AVAILABLE",
+    "activation_allowed": false
+  },
+  "testing_controls": {
+    "default_mode": "MANUAL_LOW_IMPACT",
+    "automated_scanning": "DISABLED_PENDING_POLICY_AND_RATE_LIMIT_REVIEW",
+    "dos": "PROHIBITED",
+    "standalone_prompt_injection": "OUT_OF_SCOPE",
+    "general_information_gathering": "OUT_OF_SCOPE",
+    "real_user_data_access": "PROHIBITED",
+    "state_changing_actions": "PROHIBITED",
+    "credential_testing": "OWNED_OR_PROGRAM_ISSUED_ACCOUNTS_ONLY",
+    "stop_on_unexpected_access_or_impact": true,
+    "no_scope_expansion": true
+  },
+  "sunrise_capabilities": {
+    "policy_and_authorization_tests": "LOCAL_TESTS_ONLY",
+    "http_adapter": "GET_ONLY_READ_ONLY",
+    "adaptive_active_testing": "NOT_VALIDATED",
+    "production_rootkey_signing": "BLOCKED",
+    "production_executor_guard": "NOT_INTEGRATED",
+    "end_to_end_campaign_execution": "NOT_APPROVED"
+  },
+  "activation_gates": [
+    "Read and archive the complete live HackerOne program scope and exclusions.",
+    "Confirm gitlab.com is explicitly in scope; do not infer subdomain scope.",
+    "Confirm researcher account verification and obtain the HackerOne email alias.",
+    "Create only researcher-owned or program-issued test accounts as required.",
+    "Bind a valid, exact-scope authorization grant and production signer before any automated action.",
+    "Integrate the policy guard into the actual NUC dispatch path and verify fail-closed behavior.",
+    "Validate rate limits, prohibited tests, stop conditions, and evidence handling against the live program policy.",
+    "Run a non-invasive preflight and obtain explicit campaign activation approval."
+  ],
+  "evidence": {
+    "store": "SUNRISE durable evidence ledger",
+    "signing": "test signer only until canonical RootKey integration is verified",
+    "retain_sensitive_data": false
+  },
+  "last_verified": {
+    "program_policy_update": "2026-01-20",
+    "sources": [
+      "https://about.gitlab.com/blog/gitlab-bug-bounty-program-policy-updates/",
+      "https://hackerone.com/gitlab",
+      "https://about.gitlab.com/security/disclosure/"
+    ]
+  }
+}
